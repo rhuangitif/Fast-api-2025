@@ -1,15 +1,12 @@
 from sqlalchemy import create_engine, Column, String, Integer, Date
 from sqlalchemy.orm import declarative_base
 
-
-#cria a conexao
 db= create_engine("sqlite:///banco.db")
 
-#cria a base do db
+
 Base = declarative_base ()
 
-#criar as classes/tabelas
-#cliente
+
 class Cliente (Base):
     __tablename__= "clientes"
 
@@ -24,5 +21,3 @@ class Cliente (Base):
         self.email = email
         self.telefone = telefone
         self.data_cadastro = data_cadastro
-
-#executa a criacao do db

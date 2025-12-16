@@ -1,0 +1,3 @@
+#alembic init alembic
+#alembic revision --autogenerate -m "descrição da sua migração"
+#alembic upgrade head

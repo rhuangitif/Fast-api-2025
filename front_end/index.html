@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento de Clientes</title>
+
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f3f9;
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .card {
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+      border: none;
+    }
+
+    h2 {
+      color: #4a3f6e;
+      font-weight: 600;
+    }
+
+    .navbar {
+      background: #ffffff !important;
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    table {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: #6d5fa6;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">Gerenciamento de Clientes</span>
+
+    <div class="ms-auto d-flex gap-2">
+      <button class="btn btn-primary" onclick="showSection('cadastrar')">Cadastrar</button>
+      <button class="btn btn-success" onclick="showSection('listar')">Listar</button>
+      <button class="btn btn-info" onclick="showSection('buscar')">Buscar</button>
+      <button class="btn btn-warning" onclick="showSection('atualizar')">Atualizar</button>
+      <button class="btn btn-danger" onclick="showSection('remover')">Remover</button>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container my-5">
+
+  <div id="inicio" class="content-section">
+  <div class="card p-5 text-center">
+    <h2 class="mb-3">Bem-vindo ao Sistema de Gerenciamento de Clientes</h2>
+
+    <p class="text-muted mb-4">
+      Controle, organize e gerencie seus clientes de forma simples,
+      rápida e segura em um único lugar.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <button class="btn btn-primary" onclick="showSection('cadastrar')">
+        Cadastrar Cliente
+      </button>
+      <button class="btn btn-success" onclick="showSection('listar')">
+        Ver Clientes
+      </button>
+    </div>
+  </div>
+</div>
+
+ 
+  <div id="cadastrar" class="content-section">
+    <div class="card p-4">
+      <h2>Cadastrar Cliente</h2>
+      <input id="nome" class="form-control mb-2" placeholder="Nome">
+      <input id="email" class="form-control mb-2" placeholder="Email">
+      <input id="telefone" class="form-control mb-3" placeholder="Telefone">
+      <button class="btn btn-primary w-100" onclick="criarCliente()">Cadastrar</button>
+    </div>
+  </div>
+   <a href="javascript:void(0);" onclick="showSection('inicio')" class="btn btn-link">
+  <i class="bi bi-arrow-left-circle"></i> Voltar para Home
+</a>
+
+
+  <div id="listar" class="content-section">
+    <div class="card p-4">
+      <h2>Clientes</h2>
+
+      <div class="d-flex gap-2 mb-3">
+        <button class="btn btn-success" onclick="listarClientes()">Listar Todos</button>
+        <button class="btn btn-secondary" onclick="clienteMaisAntigo()">Mais Antigo</button>
+      </div>
+
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+            <th>Data Cadastro</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaClientes"></tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <div id="buscar" class="content-section">
+    <div class="card p-4">
+      <h2>Buscar Cliente</h2>
+      <input id="buscarId" type="number" class="form-control mb-3" placeholder="ID do cliente">
+      <button class="btn btn-info w-100" onclick="buscarCliente()">Buscar</button>
+    </div>
+  </div>
+
+  
+  <div id="atualizar" class="content-section">
+    <div class="card p-4">
+      <h2>Atualizar Cliente</h2>
+      <input id="updateId" type="number" class="form-control mb-2" placeholder="ID">
+      <select id="campo" class="form-select mb-2">
+        <option value="nome">Nome</option>
+        <option value="email">Email</option>
+        <option value="telefone">Telefone</option>
+      </select>
+      <input id="valor" class="form-control mb-3" placeholder="Novo valor">
+      <button class="btn btn-warning w-100" onclick="atualizarCliente()">Atualizar</button>
+    </div>
+  </div>
+
+  
+  <div id="remover" class="content-section">
+    <div class="card p-4">
+      <h2>Remover Cliente</h2>
+      <input id="deleteId" type="number" class="form-control mb-3" placeholder="ID">
+      <button class="btn btn-danger w-100" onclick="removerCliente()">Remover</button>
+    </div>
+  </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function showSection(section) {
+    document.querySelectorAll('.content-section')
+      .forEach(sec => sec.style.display = 'none');
+
+    if (section) {
+      document.getElementById(section).style.display = 'block';
+    }
+  }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

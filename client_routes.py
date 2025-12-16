@@ -8,8 +8,6 @@ from pydantic import BaseModel
 
 client_router = APIRouter (prefix="/client", tags=["Clientes"])
 
-
-
 @client_router.get ("/")
 async def status():
     return {"mensagem": "O servidor esta ativo"}
@@ -26,7 +24,7 @@ async def novo_cliente(cliente: ClienteCreate):
     Session = sessionmaker(bind=db)
     session = Session()
 
-    # Verifica se já existe um cliente com o mesmo email
+    
     cliente_existente = session.query(Cliente).filter(Cliente.email == cliente.email).first()
     if cliente_existente:
         session.close()

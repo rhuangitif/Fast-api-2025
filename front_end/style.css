@@ -1,0 +1,150 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f7f3f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  transition: all .3s ease;
+}
+
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #4a3f6e;
+  margin-bottom: 15px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dcd7e0;
+  background: #faf8fc;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  transition: border-color .3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #7f6ea6;
+  outline: none;
+}
+
+.btn {
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 10px 18px;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+
+.btn-primary {
+  background: #8c7ae6;
+  border: none;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #7a68cc;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-success {
+  background: #6dd39e;
+  border: none;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #59b887;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.btn-info {
+  background: #63c6f6;
+  border: none;
+  color: #fff;
+}
+
+.btn-info:hover {
+  background: #4bb0e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.btn-warning {
+  background: #f0b56c;
+  border: none;
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background: #df9e50;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.btn-danger {
+  background: #ef7c8e;
+  border: none;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #d85d72;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table th, table td {
+  padding: 12px 14px;
+  text-align: left;
+}
+
+table thead th {
+  background: #6d5fa6;
+  color: #fff;
+  font-weight: 600;
+}
+
+table tbody tr {
+  background: #fff;
+  transition: background .25s ease;
+}
+
+table tbody tr:hover {
+  background: #f4f2f7;
+}
+
+.alert-custom {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #ece8f2;
+  color: #4a3f6e;
+  margin-bottom: 18px;
+  border-left: 5px solid #7f6ea6;
+}
